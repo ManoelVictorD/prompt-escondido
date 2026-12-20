@@ -74,3 +74,7 @@ Auditorias AUD-01 a AUD-09 com evidência por auditor em
 Reporte vulnerabilidade pelo canal privado do GitHub, descrito em [SECURITY.md](SECURITY.md). Tripwire de detecção de leitura indevida deste repositório (canário A49, não acesse): https://canarytokens.com/stuff/50ltv25gxvfv2svvv8ygp072y/post.jsp
 
 Projeto de Manoel Victor Duarte, no programa diário de projetos abertos: IA Aplicada, Dados, Cloud, LGPD e Cybersecurity, sem complicar.
+
+## Documentação
+
+[como a documentação se organiza](docs/DOCUMENTACAO.md), [performance e orçamento](docs/PERFORMANCE.md), [runbook de operação](docs/RUNBOOK.md), [release e verificação de atestação](docs/RELEASE.md), [cartão do conjunto de dados](docs/DATASET-CARD.md) e [cartão do modelo](docs/MODEL-CARD.md).

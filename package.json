@@ -47,12 +47,15 @@
     "teclado-check": "node scripts/teclado-check.mjs",
     "format-check": "node scripts/format-check.mjs",
     "serve": "node scripts/serve.mjs dist 4173",
-    "check": "npm run lint && npm run typecheck && npm run format-check && npm run teclado-check && npm run test:coverage && npm run fuzz && npm run mutation && npm run check:frescor && npm run perf-budget"
+    "check": "npm run lint && npm run typecheck && npm run format-check && npm run teclado-check && npm run test:coverage && npm run fuzz && npm run mutation && npm run check:frescor && npm run perf-budget",
+    "knip": "knip",
+    "links": "node scripts/verificar-links.mjs"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "5.1.2",
     "axe-core": "4.14.1",
     "jsdom": "^27.4.0",
+    "knip": "6.57.0",
     "pixelmatch": "8.0.0",
     "playwright-core": "^1.55.0",
     "pngjs": "7.0.0",
