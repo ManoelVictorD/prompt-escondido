@@ -98,3 +98,6 @@ footer{max-width:1180px;margin:0 auto;padding:0 1.2rem 2.4rem;color:var(--tinta-
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
+
+.estado.carregando{color:var(--roxo);font-weight:700}
+button:disabled{opacity:.55;cursor:not-allowed}

@@ -6,11 +6,15 @@
 <title>Prompt Escondido: leia o prompt inteiro antes de enviar</title>
 <meta name="description" content="Automação local que expande prompt importado, destaca trecho oculto abaixo da dobra, unicode invisível e instrução perigosa, e só libera a cópia após leitura integral registrada.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="src/styles.css">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="elevacao-a11y.css">
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="marca" aria-hidden="true"><span class="marca-linha"></span><span class="marca-linha curta"></span><span class="marca-linha oculta"></span></div>
   <div>
@@ -25,7 +29,7 @@
   </aside>
 </header>
 
-<main>
+<main id="conteudo">
   <section class="painel entrada" aria-labelledby="titulo-entrada">
     <h2 id="titulo-entrada">1. Cole o link ou o texto importado</h2>
     <p class="ajuda">Aceita texto colado, deep link com parâmetro de prompt (por exemplo <code>zed://agent?prompt=...</code>) e texto percentual codificado. Nada é executado e nenhum destino é buscado: link sem prompt embutido é recusado com explicação.</p>
@@ -62,7 +66,7 @@
       </div>
       <div>
         <h3>Achados</h3>
-        <ul id="achados" class="achados"></ul>
+        <ul id="achados" class="achados" tabindex="0" aria-label="Lista de achados"></ul>
       </div>
     </div>
     <fieldset class="trava">
@@ -97,6 +101,6 @@
 <footer>
   <p>Prompt Escondido, projeto aberto MIT de Manoel Victor Duarte. Roda só no seu navegador e no terminal: sem conta, sem envio, sem execução do prompt. IA Aplicada com Cybersecurity e leitura integral.</p>
 </footer>
-<script type="module" src="src/main.js"></script>
+<script type="module" src="./src/main.js"></script>
 </body>
 </html>

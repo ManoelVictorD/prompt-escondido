@@ -46,17 +46,24 @@ Regra local não prova intenção. Prompt sem achado pode continuar sendo má id
 ## Verificação
 
 ```bash
-npm run check     # lint próprio, testes, fuzz, mutação, frescor, orçamento
-npm run coverage  # cobertura do núcleo
-npm run serve     # página local em http://127.0.0.1:4173/
+npm ci --ignore-scripts
+npm run check          # lint, typecheck, format, teclado, cobertura com threshold, fuzz, mutação, frescor, orçamento
+npm run build          # build Vite em dist/
+npm run visual-check   # regressão visual 3 viewports + axe + overflow + console zero
+npm run serve          # dist local em http://127.0.0.1:4173/
 ```
+
+Auditorias AUD-01 a AUD-09 com evidência por auditor em
+`docs/AUDITORIA-ESPECIALIZADA.md`; arsenal aplicado em
+`docs/ARSENAL-2026-12-20.md`; cobertura por catálogo A57 a A64 no
+`THREAT-MODEL.md`.
 
 ## Estrutura
 
 - `src/lib/analisador.js`: regras P01 a P14, extração, trava de leitura e relatório. Módulo puro e testável.
 - `src/main.js` e `src/styles.css`: interface com identidade própria de mesa de luz e marca-texto.
 - `bin/prompt-escondido.mjs`: CLI local.
-- `tests/`: suíte com casos adversariais de prompt injection.
+- `tests/`: suíte Vitest com casos adversariais de prompt injection, estados da UI, personalidade e baselines visuais.
 - `docs/`: produto, design, arquitetura, matriz de testes, especialistas e runbook.
 - `THREAT-MODEL.md`: modelo de ameaça, incluindo o canário de detecção abaixo.
 

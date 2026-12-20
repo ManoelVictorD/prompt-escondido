@@ -1,0 +1,14 @@
+{
+  "itens": [
+    {
+      "nome": "fonte-caso-zed",
+      "fonte": "CVE-2026-44464 (deep link do Zed, 16/12/2026) + regras P01 a P14 em src/lib/analisador.js",
+      "atualizado_em": "2026-12-20",
+      "validadeDias": 30,
+      "contemEm": {
+        "arquivo": "src/lib/analisador.js",
+        "trecho": "revisadoEm: \"2026-12-20\""
+      }
+    }
+  ]
+}

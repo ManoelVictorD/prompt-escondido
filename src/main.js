@@ -1,6 +1,6 @@
 import { analisar, podeLiberar, relatorioMarkdown, marcarInvisiveis, CASOS, ROTULO_SEVERIDADE } from "./lib/analisador.js";
 
-const $ = (id) => document.getElementById(id);
+const $ = (id) => /** @type {any} */ (document.getElementById(id));
 const entrada = $("entrada");
 let analiseAtual = null;
 let linhasLidas = 0;
@@ -60,6 +60,19 @@ function medirLeitura() {
 }
 
 function executarAnalise() {
+  estado("Carregando análise do prompt importado...", "carregando");
+  $("analisar").disabled = true;
+  $("secao-resultado").setAttribute("aria-busy", "true");
+  requestAnimationFrame(() => {
+    try { executarAnaliseReal(); }
+    finally {
+      $("analisar").disabled = false;
+      $("secao-resultado").removeAttribute("aria-busy");
+    }
+  });
+}
+
+function executarAnaliseReal() {
   const bruto = entrada.value;
   if (!bruto.trim()) {
     estado("Cole um link ou texto primeiro. Nada foi analisado.", "erro");
