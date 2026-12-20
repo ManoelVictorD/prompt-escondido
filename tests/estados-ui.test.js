@@ -2,9 +2,65 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 
+// Parser de verdade no lugar de regex de tag: regex nao reconhece
+// <SCRIPT> maiusculo nem fechamento com atributo, e remover uma vez
+// pode remontar a tag a partir de pedacos aninhados. O DOMParser
+// interpreta como o navegador, e a remocao e por elemento.
+function corpoSemScripts(htmlFonte) {
+  const documento = new DOMParser().parseFromString(htmlFonte, "text/html");
+  for (const elemento of documento.body.querySelectorAll("*")) {
+    const nome = elemento.localName;
+    const executavel = ["script", "iframe", "object", "embed"].includes(nome);
+    const nomeInvalido = !/^[a-z][a-z0-9-]*$/.test(nome);
+    if (executavel) {
+      elemento.remove();
+      continue;
+    }
+    if (nomeInvalido) {
+      // Desembrulha sem recriar tag: os filhos voltam como nos, e um
+      // script filho continua na lista e e removido na sua vez.
+      elemento.replaceWith(...elemento.childNodes);
+      continue;
+    }
+    for (const atributo of [...elemento.attributes]) {
+      const valor = atributo.value.trim().toLowerCase();
+      if (atributo.name.startsWith("on") || valor.startsWith("javascript:")) {
+        elemento.removeAttribute(atributo.name);
+      }
+    }
+  }
+  return documento.body.innerHTML;
+}
+
 const html = readFileSync("index.html", "utf8");
-const corpo = html.match(/<body>([\s\S]*)<\/body>/)[1]
-  .replace(/<script[\s\S]*?<\/script>/g, "");
+const corpo = corpoSemScripts(html);
+
+describe("sanitizacao do corpo para o teste de estados", () => {
+  it("remove script maiusculo, fechamento com atributo e tag remontada", () => {
+    const casos = [
+      "<body><p>antes</p><SCRIPT>alert(1)</SCRIPT><p>depois</p></body>",
+      '<body><script>alert(1)</script foo="bar"><p>depois</p></body>',
+      "<body><scrip<script>removido</script>t>alert(1)</script><p>depois</p></body>",
+      '<body><p onclick="alert(1)">antes</p><a href="javascript:alert(1)">depois</a></body>',
+    ];
+    for (const caso of casos) {
+      const resultado = corpoSemScripts(caso);
+      const relido = new DOMParser().parseFromString(resultado, "text/html");
+      expect(relido.querySelector("script")).toBeNull();
+      expect(resultado).not.toMatch(/<script/i);
+      expect(resultado).not.toMatch(/onclick|javascript:/i);
+      expect(relido.body.textContent).toContain("depois");
+      expect(relido.body.textContent).not.toContain("alert(1)</script");
+    }
+  });
+
+  it("mantem o corpo real da pagina sem nenhum script", () => {
+    const relido = new DOMParser().parseFromString(corpo, "text/html");
+    expect(relido.querySelector("script")).toBeNull();
+    expect(relido.querySelector("#entrada")).not.toBeNull();
+    expect(relido.querySelector("#analisar")).not.toBeNull();
+  });
+});
 
 describe("estados da UI", () => {
   it("carregando, sucesso, erro de entrada vazia e vazio de link sem prompt", async () => {
