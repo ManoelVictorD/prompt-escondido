@@ -10,7 +10,7 @@ jobs:
     name: URL do canário presente (README + THREAT-MODEL)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Conferir presença sem acessar o endereço
         run: |
           grep -q "canarytokens.com" README.md
