@@ -1,5 +1,7 @@
 # Prompt Escondido
 
+![Prompt Escondido com o trecho oculto destacado](tests/visual/baselines/desktop-1440x900.png)
+
 [![CI](https://github.com/ManoelVictorD/prompt-escondido/actions/workflows/ci.yml/badge.svg)](https://github.com/ManoelVictorD/prompt-escondido/actions/workflows/ci.yml)
 [![Pages](https://github.com/ManoelVictorD/prompt-escondido/actions/workflows/pages.yml/badge.svg)](https://github.com/ManoelVictorD/prompt-escondido/actions/workflows/pages.yml)
 Licença MIT. Sem dependência de runtime. Roda no navegador e no terminal.

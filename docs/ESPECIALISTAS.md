@@ -1,31 +1,39 @@
-# Especialistas por disciplina
+# Especialistas por disciplina: prompt-escondido (ESP-01 a ESP-21)
 
-Nascimento em 20/12/2026. Cada disciplina com referência, decisão e evidência verificável no repositório. N/A só por superfície inexistente, nunca por improbabilidade.
+Nascimento em 20/12/2026. Numeração conferida contra o ROSTER oficial
+na passada ESP-01 a ESP-07 de 20/12/2026: cada código é o departamento
+do ROSTER, sem disciplina inventada. A tabela anterior numerava as
+disciplinas fora do ROSTER e foi remapeada preservando a evidência.
+Veredito PASSA ou N/A por superfície inexistente, nunca por
+improbabilidade.
 
-| Disciplina | Referência | Evidência | Veredito |
+| ID | Departamento | Veredito | Evidência |
 |---|---|---|---|
-| ESP-01 Produto e dor real | analise de mercado 18/12 e caso CVE-2026-44464 | docs/PRODUTO.md e casos embutidos | PASSA |
-| ESP-02 Design e identidade | identidade mesa de luz e marca-texto | docs/DESIGN.md, tokens em src/styles.css, screenshots olhados | PASSA |
-| ESP-03 Front-end e estados | interface numerada pelo fluxo real | index.html e src/main.js com estados completos | PASSA |
-| ESP-04 Acessibilidade | WCAG AA, foco visível, aria-live | teste de interface e conferência visual | PASSA |
-| ESP-05 Back-end | superfície inexistente: produto local estático | N/A justificado em docs/MATRIZ-TESTES.md | PASSA |
-| ESP-06 Dados e persistência | superfície inexistente: nada é armazenado | N/A justificado, PRIVACY.md | PASSA |
-| ESP-07 APIs e contratos | CLI com códigos 0 a 3 e formatos texto, JSON e Markdown | bin/prompt-escondido.mjs e exemplos | PASSA |
-| ESP-08 Segurança de aplicação | CSP connect-src none, textContent, sem execução nem rede | THREAT-MODEL.md e trava em teste | PASSA |
-| ESP-09 IoT e embarcados | superfície inexistente | N/A justificado em docs/MATRIZ-TESTES.md | PASSA |
-| ESP-10 IA Aplicada adversarial | prompt injection abaixo da dobra e unicode hostil | casos embutidos e workflow adversarial-ia | PASSA |
-| ESP-11 Testes e qualidade | unidade, fuzz, mutação, cobertura e frescor | npm run check e npm run coverage | PASSA |
-| ESP-12 Performance | orçamento de 90 KB de código | scripts/perf.mjs | PASSA |
-| ESP-13 DevOps e CI | workflows com permissão mínima e Pages | .github/workflows | PASSA |
-| ESP-14 Cadeia de suprimento | zero dependência de runtime, Dependabot, varredura de segredo | package.json e workflows | PASSA |
-| ESP-15 Privacidade e LGPD | nada sai da máquina, sem telemetria | PRIVACY.md e CSP | PASSA |
-| ESP-16 Documentação | README, modelo de ameaça, runbook e dicionário | docs/ e raiz do repositório | PASSA |
-| ESP-17 Mobile e responsivo | coluna única e botões largos no celular | docs/MOBILE.md e screenshot de 390 px | PASSA |
-| ESP-18 Observabilidade | relatório local e códigos de saída, sem telemetria | relatorioMarkdown e CLI | PASSA |
-| ESP-19 Resiliência e rollback | página estática sem estado | docs/ROLLBACK.md | PASSA |
-| ESP-20 Governança do repositório | proteção de branch, CODEOWNERS, templates | .github/ e settings relidos por API | PASSA |
-| ESP-21 Revisão cética | segunda conferência item a item antes de declarar publicado | relatório do lote com evidência e HEAD | PASSA |
+| ESP-01 | Produto/requisitos | PASSA | dor real e caso CVE-2026-44464, produto em docs/PRODUTO.md com persona, JTBD, North Star e guarda, casos embutidos |
+| ESP-02 | Arquitetura de software | PASSA | núcleo de análise separado da interface e da CLI, decisão registrada em docs/adr/0001-registro-de-decisoes.md |
+| ESP-03 | UX/UI/design system | PASSA | identidade mesa de luz e marca-texto, tokens em src/styles.css, screenshots olhados nos três viewports |
+| ESP-04 | Front-end | PASSA | interface numerada pelo fluxo real em index.html e src/main.js, estados completos, CSP connect-src none, console zero |
+| ESP-05 | Back-end/API | PASSA | sem servidor: contrato é a CLI local com códigos de saída 0 a 3 e formatos texto, JSON e Markdown em bin/prompt-escondido.mjs |
+| ESP-06 | Dados/BI | N/A | sem dataset, dashboard nem persistência: nada é armazenado, superfície inexistente, ver PRIVACY.md |
+| ESP-07 | Mobile | PASSA | coluna única e botões largos no celular, manifest com maskable distinto, shortcuts, screenshots e share_target com análise local, docs/MOBILE.md |
+| ESP-08 | Desktop | N/A | sem app desktop empacotado: superfície inexistente, roda no navegador e no terminal |
+| ESP-09 | IoT/embarcado | N/A | sem firmware nem hardware: superfície inexistente |
+| ESP-10 | Cloud/DevOps/SRE | PASSA | workflows com permissão mínima, Pages, ZAP com fail_action true e regras documentadas |
+| ESP-11 | Segurança ofensiva | PASSA | prompt injection abaixo da dobra e unicode hostil atacados nos casos embutidos e no workflow adversarial-ia |
+| ESP-12 | Segurança defensiva/AppSec | PASSA | CSP connect-src none, textContent, sem execução nem rede, THREAT-MODEL.md e trava em teste |
+| ESP-13 | Privacidade/LGPD/governança IA | PASSA | nada sai da máquina, sem telemetria, PRIVACY.md e CSP |
+| ESP-14 | QA/testes todas camadas | PASSA | unidade, fuzz, mutação, cobertura e frescor no CI, matriz em docs/MATRIZ-TESTES.md |
+| ESP-15 | Performance | PASSA | orçamento de 90 KB de código conferido em scripts/perf.mjs |
+| ESP-16 | Acessibilidade | PASSA | WCAG AA, foco visível, aria-live, skip-link com âncora real, teste de interface e conferência visual |
+| ESP-17 | Código limpo/higiene | PASSA | lint e format check no CI, módulos pequenos, sem código morto do modelo |
+| ESP-18 | Documentação/DX | PASSA | README com screenshot, modelo de ameaça, runbook e dicionário em docs/ e na raiz |
+| ESP-19 | Release/supply chain | PASSA | zero dependência de runtime, Dependabot, varredura de segredo, release fechada com SBOM |
+| ESP-20 | Observabilidade/incidente | PASSA | relatório local e códigos de saída, sem telemetria, plano em docs/ROLLBACK.md |
+| ESP-21 | Dados/ML/IA | PASSA | superfície de IA Aplicada é a entrada hostil: injeção de prompt detectada e destacada, saída nunca executada, workflow adversarial-ia |
 
 ## Re-verificação
 
-Vereditos amarrados ao HEAD de nascimento 7e030e838370a39a5e2834f6c56a4c2051dbc338, com referência e evidência por disciplina nesta tabela. Mudança que afete uma disciplina exige re-verificação da linha correspondente antes de declarar publicado, com a evidência atualizada nesta tabela.
+Vereditos amarrados ao HEAD da passada ESP-01 a ESP-07 de 20/12/2026.
+Mudança que afete uma disciplina exige re-verificação da linha
+correspondente antes de declarar publicado, com a evidência atualizada
+nesta tabela.

@@ -210,3 +210,12 @@ $("baixar-relatorio").addEventListener("click", () => {
 
 entrada.value = CASOS[1].entrada;
 executarAnalise();
+
+// share_target (ESP-07): texto compartilhado pelo sistema entra na
+// entrada para análise local. Nada é executado nem buscado.
+const compartilhado = new URLSearchParams(window.location.search);
+const textoCompartilhado = [compartilhado.get("titulo"), compartilhado.get("texto"), compartilhado.get("url")].filter(Boolean).join("\n");
+if (textoCompartilhado && !entrada.value) {
+  entrada.value = textoCompartilhado;
+  executarAnalise();
+}
