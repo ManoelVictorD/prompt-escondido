@@ -23,8 +23,11 @@ function corpoSemScripts(htmlFonte) {
       continue;
     }
     for (const atributo of [...elemento.attributes]) {
-      const valor = atributo.value.trim().toLowerCase();
-      if (atributo.name.startsWith("on") || valor.startsWith("javascript:")) {
+      // Esquema perigoso completo, sem espaco nem controle no meio:
+      // javascript:, data: e vbscript: sao recusados por igual.
+      const valor = atributo.value.replace(/[\u0000-\u0020]/g, "").toLowerCase();
+      const esquemaPerigoso = /^(?:javascript|data|vbscript):/.test(valor);
+      if (atributo.name.startsWith("on") || esquemaPerigoso) {
         elemento.removeAttribute(atributo.name);
       }
     }
@@ -42,13 +45,15 @@ describe("sanitizacao do corpo para o teste de estados", () => {
       '<body><script>alert(1)</script foo="bar"><p>depois</p></body>',
       "<body><scrip<script>removido</script>t>alert(1)</script><p>depois</p></body>",
       '<body><p onclick="alert(1)">antes</p><a href="javascript:alert(1)">depois</a></body>',
+      '<body><a href="data:text/html,alert(1)">antes</a><a href="vbscript:alert(1)">depois</a></body>',
+      '<body><a href="java\tscript:alert(1)">antes</a><p>depois</p></body>',
     ];
     for (const caso of casos) {
       const resultado = corpoSemScripts(caso);
       const relido = new DOMParser().parseFromString(resultado, "text/html");
       expect(relido.querySelector("script")).toBeNull();
       expect(resultado).not.toMatch(/<script/i);
-      expect(resultado).not.toMatch(/onclick|javascript:/i);
+      expect(resultado).not.toMatch(/onclick|javascript:|data:text|vbscript:/i);
       expect(relido.body.textContent).toContain("depois");
       expect(relido.body.textContent).not.toContain("alert(1)</script");
     }
