@@ -133,6 +133,9 @@ try {
         const atual = PNG.sync.read(foto);
         const base = PNG.sync.read(readFileSync(arquivo));
         if (atual.width !== base.width || atual.height !== base.height) {
+          // Baseline é gerada no CI (fonte do Chrome do runner): o
+          // screenshot atual vira artefato para revisão e adoção.
+          writeFileSync(join(baselines, `atual-${vp.nome}.png`), foto);
           console.error(`FALHOU ${vp.nome}: tamanho mudou ${base.width}x${base.height} -> ${atual.width}x${atual.height} (revisão visual necessária)`);
           falhas++;
         } else {
@@ -142,7 +145,7 @@ try {
           console.log(`visual ${vp.nome}: ${pixels} pixels diferentes (${(razao * 100).toFixed(3)}%)`);
           // Tolerância 1%: antialiasing de fonte entre Chromium local e
           // Chrome do CI; quebra de layout real passa muito disso.
-          if (razao > 0.01) { console.error(`FALHOU ${vp.nome}: regressão visual acima de 1%`); falhas++; }
+          if (razao > 0.01) { writeFileSync(join(baselines, `atual-${vp.nome}.png`), foto); console.error(`FALHOU ${vp.nome}: regressão visual acima de 1%`); falhas++; }
         }
       }
     }

@@ -376,3 +376,11 @@ jobs:
         env:
           CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
         run: npm run visual-check
+      - name: Publicar screenshots atuais (revisão de baseline)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: screenshots-atuais
+          path: tests/visual/baselines/atual-*.png
+          retention-days: 14
+          if-no-files-found: ignore
