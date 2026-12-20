@@ -28,4 +28,4 @@ Nascimento em 20/12/2026. Cada disciplina com referência, decisão e evidência
 
 ## Re-verificação
 
-Vereditos amarrados ao HEAD de nascimento, registrado no relatório do lote. Mudança que afete uma disciplina exige re-verificação da linha correspondente antes de declarar publicado, com a evidência atualizada nesta tabela.
+Vereditos amarrados ao HEAD de nascimento 7e030e838370a39a5e2834f6c56a4c2051dbc338, com referência e evidência por disciplina nesta tabela. Mudança que afete uma disciplina exige re-verificação da linha correspondente antes de declarar publicado, com a evidência atualizada nesta tabela.
