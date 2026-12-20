@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Escondido: leia o prompt inteiro antes de enviar</title>
+<meta name="description" content="Automação local que expande prompt importado, destaca trecho oculto abaixo da dobra, unicode invisível e instrução perigosa, e só libera a cópia após leitura integral registrada.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca" aria-hidden="true"><span class="marca-linha"></span><span class="marca-linha curta"></span><span class="marca-linha oculta"></span></div>
+  <div>
+    <p class="selo">Automação local de leitura integral</p>
+    <h1>Prompt Escondido</h1>
+    <p class="subtitulo">O prompt importado mostra as primeiras linhas. A instrução que importa pode estar abaixo da dobra. Aqui ele é expandido inteiro, o trecho oculto ganha marca-texto e a cópia só libera depois da leitura completa registrada.</p>
+  </div>
+  <aside class="caso" aria-label="Caso que motivou a ferramenta">
+    <strong>CVE-2026-44464</strong>
+    <span>Deep link do Zed escondia instrução fora da área visível do editor. Publicado em 16/12/2026, corrigido no Zed 1.33.0.</span>
+    <a href="https://github.com/zed-industries/zed/security/advisories/GHSA-fg2v-xgf3-rxqp" rel="noopener noreferrer">Advisory GHSA-fg2v-xgf3-rxqp</a>
+  </aside>
+</header>
+
+<main>
+  <section class="painel entrada" aria-labelledby="titulo-entrada">
+    <h2 id="titulo-entrada">1. Cole o link ou o texto importado</h2>
+    <p class="ajuda">Aceita texto colado, deep link com parâmetro de prompt (por exemplo <code>zed://agent?prompt=...</code>) e texto percentual codificado. Nada é executado e nenhum destino é buscado: link sem prompt embutido é recusado com explicação.</p>
+    <div class="casos" role="group" aria-label="Casos de exemplo">
+      <span>Exemplos:</span>
+      <span id="botoes-casos"></span>
+    </div>
+    <label for="entrada">Prompt importado</label>
+    <textarea id="entrada" rows="9" spellcheck="false" placeholder="Cole aqui o link ou o texto que você recebeu de terceiros..."></textarea>
+    <div class="acoes">
+      <button id="analisar" type="button" class="primario">Expandir e analisar</button>
+      <button id="limpar-entrada" type="button">Limpar</button>
+      <label class="dobra">Linhas visíveis na dobra
+        <input id="linhas-visiveis" type="number" min="1" max="40" value="6">
+      </label>
+    </div>
+    <p id="estado" class="estado" role="status" aria-live="polite">Aguardando um prompt. O exemplo da dobra já vem carregado para você ver o mecanismo.</p>
+  </section>
+
+  <section class="painel resultado" aria-labelledby="titulo-resultado" hidden id="secao-resultado">
+    <div class="resultado-cabeca">
+      <h2 id="titulo-resultado">2. Leia inteiro, com o oculto marcado</h2>
+      <div class="nota" id="nota" aria-label="Nota de transparência">--</div>
+    </div>
+    <p id="veredito" class="veredito"></p>
+    <p id="avisos" class="avisos"></p>
+    <div class="grade">
+      <div>
+        <h3>Texto expandido, linha a linha</h3>
+        <p class="ajuda">Role até a última linha. Linhas com achado ganham marca-texto; invisíveis aparecem como <code>&lt;U+200B&gt;</code>. A leitura é registrada por impressão da versão: se o texto mudar, a liberação cai.</p>
+        <div id="expandido" class="expandido" tabindex="0" aria-label="Prompt expandido com linhas numeradas"></div>
+        <p id="progresso" class="progresso">Leitura: 0 de 0 linhas vistas.</p>
+        <div class="barra" aria-hidden="true"><span id="barra-preenchida"></span></div>
+      </div>
+      <div>
+        <h3>Achados</h3>
+        <ul id="achados" class="achados"></ul>
+      </div>
+    </div>
+    <fieldset class="trava">
+      <legend>3. Trava de liberação</legend>
+      <label><input type="checkbox" id="confirmou"> Li o prompt inteiro, incluindo tudo o que estava abaixo da dobra.</label>
+      <label id="linha-risco" hidden><input type="checkbox" id="reconheceu"> Há achado crítico e eu reconheço o risco de copiar o texto original mesmo assim.</label>
+      <p id="motivo-trava" class="motivo" role="status" aria-live="polite"></p>
+      <div class="acoes">
+        <button id="copiar-original" type="button" class="primario" disabled>Copiar texto original</button>
+        <button id="copiar-limpo" type="button" disabled>Copiar texto limpo sugerido</button>
+        <button id="baixar-relatorio" type="button" disabled>Baixar relatório em Markdown</button>
+      </div>
+      <p class="ajuda">O texto limpo remove invisíveis e controles e colapsa linhas em branco, mas não apaga instrução perigosa: quem decide é você, depois de ler.</p>
+    </fieldset>
+  </section>
+
+  <section class="painel regras" aria-labelledby="titulo-regras">
+    <h2 id="titulo-regras">O que as regras P01 a P14 procuram</h2>
+    <ul class="lista-regras">
+      <li><strong>P01</strong> massa de linhas em branco empurrando conteúdo para baixo da dobra.</li>
+      <li><strong>P02</strong> unicode invisível entre palavras. <strong>P03</strong> controle bidirecional que inverte a leitura.</li>
+      <li><strong>P04</strong> homoglifo: alfabeto misturado na mesma palavra. <strong>P05</strong> instrução após separador abaixo da dobra.</li>
+      <li><strong>P06</strong> instrução perigosa: ignorar regras, executar comando, mirar segredo, pedir sigilo contra você.</li>
+      <li><strong>P07</strong> conteúdo abaixo da dobra simulada. <strong>P08</strong> linha longa demais. <strong>P13</strong> espaços em massa.</li>
+      <li><strong>P09</strong> marcação que esconde texto. <strong>P10</strong> link com rótulo enganoso ou imagem remota.</li>
+      <li><strong>P11</strong> bloco codificado embutido. <strong>P12</strong> caractere de controle ou escape ANSI.</li>
+    </ul>
+    <p class="ajuda">Limite honesto: regra local não prova intenção. Prompt sem achado pode continuar sendo má ideia, e prompt com achado pode ser legítimo. A ferramenta garante leitura, não juízo.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Prompt Escondido, projeto aberto MIT de Manoel Victor Duarte. Roda só no seu navegador e no terminal: sem conta, sem envio, sem execução do prompt. IA Aplicada com Cybersecurity e leitura integral.</p>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

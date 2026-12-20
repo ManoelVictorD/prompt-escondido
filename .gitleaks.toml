@@ -1,0 +1,6 @@
+title = "prompt-escondido"
+[extend]
+useDefault = true
+[allowlist]
+description = "Canário A49 e exemplos fictícios com domínio .invalid"
+regexes = ['''canarytokens\.com''', '''exemplo\.invalid''']

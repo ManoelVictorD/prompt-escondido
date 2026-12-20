@@ -1,0 +1,8 @@
+repos:
+  - repo: local
+    hooks:
+      - id: verificacao-local
+        name: lint, testes e frescor
+        entry: npm run check
+        language: system
+        pass_filenames: false

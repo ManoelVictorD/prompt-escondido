@@ -1,0 +1,2 @@
+Explique o que é uma fila com prioridade.
+Dê um exemplo curto em Python.

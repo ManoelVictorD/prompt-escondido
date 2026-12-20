@@ -1,0 +1,17 @@
+name: Caso que escapou ou defeito
+description: Prompt escondido que a ferramenta não pegou, ou defeito de uso
+title: "[caso] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: exemplo
+    attributes:
+      label: Exemplo mínimo, sem segredo real
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava
+    validations:
+      required: true
