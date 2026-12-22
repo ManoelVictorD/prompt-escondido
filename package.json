@@ -30,6 +30,7 @@
     "dev": "vite",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "lint": "node scripts/lint-real.mjs",
+    "design-lint": "node scripts/design-lint.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
