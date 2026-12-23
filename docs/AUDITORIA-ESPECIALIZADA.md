@@ -20,3 +20,28 @@ olhado; achado novo corrige na mesma passada, com re-verificação.
 ## Matriz A108
 Baseline aplicável conforme superfície; N/A só sem superfície
 (back-end, banco, container, ML). Nenhum item aplicável fora.
+
+## Correção AUD-04 em 2026-12-23: CLS do estado inicial
+
+Erro encontrado pela auditoria especializada de 23/12/2026 às 05:30: CLS acima do orçamento de 0,1 em desktop (1440: 0,282 ao vivo e na medição local; 1920: 0,202), com o campo de texto como fonte do deslocamento.
+
+Causa provada: os botões de exemplo, o texto do exemplo inicial e toda a seção de resultado só existiam depois do JavaScript. Na abertura, os botões empurravam o campo de texto e as ações para baixo, e a seção de resultado, que nascia oculta, empurrava o painel de regras. Em telas largas tudo isso está visível na primeira pintura, por isso o CLS era maior em desktop.
+
+Correção na causa, sem mudar a identidade visual e sem remover funcionalidade: o estado inicial completo passou a vir pré-renderizado no HTML, idêntico ao que o JavaScript montava, com os seis botões de exemplo, o exemplo da dobra no campo, a nota, o veredito, o texto expandido linha a linha, os achados e a trava. O JavaScript reaproveita os botões existentes sem duplicar e não pisca o estado de carregamento por cima do conteúdo já pronto na abertura. O conteúdo inicial existe mesmo sem JavaScript. Teste de regressão em `tests/cls-estado-inicial.test.js`, falhando antes e passando depois.
+
+CLS antes e depois por largura, medido localmente servindo a pasta da interface:
+
+| Largura | Antes | Depois |
+|---|---|---|
+| 320 | 0 | 0 |
+| 390 | 0 | 0 |
+| 430 | 0,037 | 0 |
+| 768 | 0,043 | 0 |
+| 1024 | 0,031 | 0 |
+| 1280 | 0,023 | 0 |
+| 1440 | 0,282 | 0 |
+| 1920 | 0,202 | 0 |
+| Celular paisagem 844x390 | 0 | 0 |
+| Tablet paisagem 1024x768 | 0,029 | 0 |
+
+Re-verificação depois da correção: overflow horizontal zero nas 10 larguras, axe sem violações critical ou serious em 390, 768 e 1440, console sem erro. Veredito AUD-04: PASSA.

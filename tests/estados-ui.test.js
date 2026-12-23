@@ -74,8 +74,9 @@ describe("estados da UI", () => {
     const estado = document.querySelector("#estado");
     const entrada = document.querySelector("#entrada");
     const analisar = document.querySelector("#analisar");
-    // Nascimento: exemplo da dobra carregado, estado carregando visível.
-    expect(estado.textContent).toContain("Carregando");
+    // Nascimento: exemplo da dobra pre-renderizado no HTML, sem piscar
+    // o estado de carregamento por cima dele (CLS, AUD-04 23/12/2026).
+    expect(estado.textContent).toContain("Análise pronta");
     await vi.waitFor(() => expect(estado.textContent).toContain("Análise pronta"));
     expect(document.body.textContent).toContain("Abaixo da dobra");
     expect(document.querySelector("#motivo-trava").textContent).toContain("Travado");

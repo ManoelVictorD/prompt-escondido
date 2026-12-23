@@ -6,16 +6,22 @@ let analiseAtual = null;
 let linhasLidas = 0;
 
 const botoesCasos = $("botoes-casos");
-for (const caso of CASOS) {
-  const botao = document.createElement("button");
-  botao.type = "button";
-  botao.textContent = caso.titulo;
+// Os botoes ja vem pre-renderizados no HTML (CLS, AUD-04): reaproveitar
+// os existentes e so criar os que faltarem, sem duplicar nem deslocar.
+const botoesExistentes = botoesCasos.querySelectorAll("button");
+CASOS.forEach((caso, indice) => {
+  let botao = botoesExistentes[indice];
+  if (!botao) {
+    botao = document.createElement("button");
+    botao.type = "button";
+    botao.textContent = caso.titulo;
+    botoesCasos.append(botao, document.createTextNode(" "));
+  }
   botao.addEventListener("click", () => {
     entrada.value = caso.entrada;
     executarAnalise();
   });
-  botoesCasos.append(botao, document.createTextNode(" "));
-}
+});
 
 function estado(texto, classe = "") {
   const el = $("estado");
@@ -59,9 +65,11 @@ function medirLeitura() {
   atualizarTrava();
 }
 
-function executarAnalise() {
-  estado("Carregando análise do prompt importado...", "carregando");
-  $("analisar").disabled = true;
+function executarAnalise(inicial = false) {
+  // Na abertura o resultado do exemplo ja vem pre-renderizado no HTML:
+  // sem piscar o estado de carregamento por cima dele (CLS, AUD-04).
+  if (!inicial) estado("Carregando análise do prompt importado...", "carregando");
+  if (!inicial) $("analisar").disabled = true;
   $("secao-resultado").setAttribute("aria-busy", "true");
   requestAnimationFrame(() => {
     try { executarAnaliseReal(); }
@@ -181,7 +189,7 @@ async function copiar(texto, rotulo) {
   }
 }
 
-$("analisar").addEventListener("click", executarAnalise);
+$("analisar").addEventListener("click", () => executarAnalise());
 $("limpar-entrada").addEventListener("click", () => {
   entrada.value = "";
   analiseAtual = null;
@@ -209,7 +217,7 @@ $("baixar-relatorio").addEventListener("click", () => {
 });
 
 entrada.value = CASOS[1].entrada;
-executarAnalise();
+executarAnalise(true);
 
 // share_target (ESP-07): texto compartilhado pelo sistema entra na
 // entrada para análise local. Nada é executado nem buscado.
