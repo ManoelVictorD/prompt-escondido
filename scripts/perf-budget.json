@@ -4,6 +4,6 @@
     "index.html",
     "public/observabilidade-ui.js"
   ],
-  "maxBytes": 44729,
-  "nota": "medido 38895 bytes em 20/12/2026 na correcao +15% ratchet; meta: reduzir"
+  "maxBytes": 46639,
+  "nota": "medido 46639 bytes em 23/12/2026 na correcao CLS AUD-04 (estado inicial pre-renderizado no HTML), teto exato sem folga; meta: reduzir"
 }

@@ -38,7 +38,6 @@ button:hover:not(:disabled){background:var(--marca-suave);transform:translateY(-
 button:active:not(:disabled){transform:translateY(0)}
 button.primario{background:var(--roxo);color:#fff}
 button.primario:hover:not(:disabled){background:var(--magenta)}
-button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,.expandido:focus-visible{
   outline:3px solid var(--foco);outline-offset:2px}
 label{font-weight:600}
