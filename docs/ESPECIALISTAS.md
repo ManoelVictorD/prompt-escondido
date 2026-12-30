@@ -141,3 +141,29 @@ só por superfície inexistente, conferido ao vivo nesta passada.
 ## ESP-01 Produto: passada de 27/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `be2da9f7fc1e` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo H da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as oito práticas: feature toggles com ciclo de vida, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 por classe nas classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados pela razão com valores estimados próprios do repo, pré-mortem com 5 causas com mitigação e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição, e teste de porta falsa com hipótese, limiar prévio, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Passada de 2026-12-30, práticas novas ESP-08 a ESP-14 (A196)
+
+Base relida no remoto antes da edição: `0df70ecb41412da6abce0c62b9324b236e99b97c`. Produto em questão:
+analisador local de prompt escondido em texto colado. Vereditos desta passada, só destas sete práticas:
+
+| Prática | Veredito |
+| --- | --- |
+| ESP-08 | N/A |
+| ESP-09 | N/A |
+| ESP-10 | PASSA |
+| ESP-11 | PASSA |
+| ESP-12 | PASSA |
+| ESP-13 | PASSA |
+| ESP-14 | PASSA |
+
+A página já declarava objetivo de 99% nas verificações horárias com orçamento de 1% e alerta por queima em 24 h com 1 h, 72 h com 6 h e 30 dias com 72 h; a passada provou esse alerta executando scripts/taxa-de-queima.mjs nos limiares e registrou precisão, cobertura, detecção e rearme no SLO, sem inventar serviço que não existe. O servidor estático local, que já tinha trava de Host e Origin contra DNS rebinding, ainda aceitava qualquer método e entregava o arquivo: agora método fora de GET e HEAD recebe 405 com Allow, provado contra o processo real, porque texto colado para análise pode ser sensível e a conferência local não pode virar leitura por método trocado. Os pares cruzam presença de caractere invisível, controle bidirecional, massa de linhas em branco e link com destino divergente, com linhas visíveis variando, e o oráculo exige achado da regra correspondente sem perder os demais. Não há aplicativo macOS entregue nem dispositivo associado, é navegador e terminal. O sigilo após o término trata do texto colado, de relatório exportado e de quem recebeu o relatório para revisar, no PRIVACY.md.
+
+A análise de causa raiz ficou operacional no SECURITY.md, com registro
+semeado pela correção confirmada de 2026-12-25 e processo de padrão,
+busca de semelhante da mesma classe e atualização do processo. O teste
+novo desta passada roda na suíte do repositório e mede a cobertura de
+pares em vez de apenas afirmar que ela existe. Fonte das práticas:
+baseline A196, com Apple Developer Documentation, NCSC, Google SRE
+Workbook capítulo 5, OWASP WSTG-CONF-06, NIST SP 800-218 prática RV.3,
+LGPD artigo 47 e NIST SP 800-142.
