@@ -167,3 +167,24 @@ pares em vez de apenas afirmar que ela existe. Fonte das práticas:
 baseline A196, com Apple Developer Documentation, NCSC, Google SRE
 Workbook capítulo 5, OWASP WSTG-CONF-06, NIST SP 800-218 prática RV.3,
 LGPD artigo 47 e NIST SP 800-142.
+
+## ESP-15 a ESP-21 (2026-12-31)
+
+A promessa desta página é mostrar a instrução que veio escondida no
+prompt. Se um caminho inexistente fosse servido por engano, ou uma
+falha sumisse sem rastro, a ferramenta de transparência viraria ela
+mesma uma caixa-preta. A passada de hoje conferiu as sete práticas
+contra essa inversão.
+
+| Prática | Veredito | Onde foi conferido |
+|---|---|---|
+| ESP-15 | N/A | Sem imagem de conteúdo na interface; raster só em ícone, captura de vitrine e baseline visual, em `index.html`, `src/` e `public/` |
+| ESP-16 | PASSA | Página única com título descritivo próprio no `index.html`, sem vista interna e sem eco do prompt colado |
+| ESP-17 | PASSA | O servidor local de QA justifica no lugar o caminho inexistente que vira 404 em `scripts/serve.mjs`, e o conferidor de links explica o arquivo ilegível |
+| ESP-18 | PASSA | `.env.example` novo só com o Chrome do QA visual, sem chave de modelo nem valor real; `.gitignore` completado para variantes de `.env` |
+| ESP-19 | PASSA | Dependency review em pull request, action por SHA e severidade alta reprovando no `ci.yml` |
+| ESP-20 | PASSA | `docs/SLO.md` chama pessoa com vazamento do que foi colado ou instrução oculta dada como comum |
+| ESP-21 | N/A | A leitura é análise determinística de texto e metadados; nenhum modelo é treinado ou servido, conferido em `src/` e no cheque adversarial de `scripts/` |
+
+O cheque adversarial continua sendo teste sobre a página, não modelo
+em produção, por isso o ESP-21 segue sem superfície.

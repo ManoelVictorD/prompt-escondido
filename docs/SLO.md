@@ -22,3 +22,14 @@ com 72 h pega queima lenta que as janelas curtas não veem. Detecção: a
 verificação horária limita a detecção do par 24 h com 1 h a cerca de uma
 hora. Rearme: o incidente só fecha com a janela curta abaixo do limiar
 em verificação nova, nunca por ausência de verificação.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-31)
+
+Chamar uma pessoa aqui pede vazamento ou inversão: a página publicada
+expondo o que o usuário colou, ou o leitor de prompt escondido
+classificando instrução oculta como texto comum em caso já conhecido.
+A ação é tirar do ar e corrigir antes que alguém confie no veredito
+errado. Formato novo que o leitor ainda não reconhece, exemplo
+desatualizado e lentidão com prompt muito longo são trabalho de
+evolução em horário normal, registrados sem acordar ninguém, porque o
+dano deles é a ausência de ajuda, não uma garantia falsa.

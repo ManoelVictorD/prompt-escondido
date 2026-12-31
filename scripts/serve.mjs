@@ -43,7 +43,7 @@ const server = createServer(async (req, res) => {
     if (path === '/' || path === '') path = '/index.html';
     const file = join(root, normalize(path).replace(/^(\.\.[/\\])+/, ''));
     const raizReal = await realpath(resolve(root)).catch(() => resolve(root));
-    const fileReal = await realpath(file).catch(() => null);
+    const fileReal = await realpath(file).catch(() => null); // ESP-17: caminho inexistente vira 404 logo abaixo, nunca arquivo servido
     if (!fileReal || (fileReal !== raizReal && !fileReal.startsWith(raizReal + sep))) {
       res.writeHead(404, { 'content-type': 'text/plain' });
       res.end('not found');
